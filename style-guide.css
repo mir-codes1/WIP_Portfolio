@@ -1,0 +1,126 @@
+/* =====================
+   STYLE GUIDE
+   ===================== */
+
+/* --- Parafina Font Family --- */
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-ThinL-BF66bd78162684d.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-ThinM-BF66bd78160ae4c.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-ThinS-BF66bd7815efa78.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-LightL-BF66bd7815e8d32.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-LightM-BF66bd78161ae5d.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-LightS-BF66bd7815dc6cd.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-RegularL-BF66bd7815be258.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-RegularM-BF66bd78163a4f8.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-RegularS-BF66bd7815de852.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-MediumL-BF66bd7815d6086.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-MediumM-BF66bd7815e8bdd.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-MediumS-BF66bd781603863.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-BoldL-BF66bd7815c7078.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-BoldM-BF66bd78159f077.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-BoldS-BF66bd7815efca5.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-BlackL-BF66bd781594af3.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-BlackM-BF66bd7815b9340.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Parafina';
+  src: url('assets/fonts/ParafinaTrial-BlackS-BF66bd78153aa8d.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* --- SF Cartoonist Hand --- */
+@font-face {
+  font-family: 'SF Cartoonist Hand';
+  src: url('assets/fonts/SFCartoonistHand.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* --- Cards --- */
+.card {
+  border-radius: 1.5rem;
+}

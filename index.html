@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="style-guide.css" />
+  <link href="https://db.onlinewebfonts.com/c/1a3681e2cd615bd458b68dce439102a4?family=Untitled+Sans+Regular" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+      background-color: #EDF0E9;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #EDF0E9;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    main {
+      padding: 2rem 4rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-wrap {
+      width: 100%;
+      position: relative;
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1003;
+      text-align: center;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      width: 50%;
+    }
+
+    .hero-heading {
+      font-family: 'Parafina', serif;
+      font-size: clamp(2rem, 4.65vw, 4rem);
+      font-weight: 400;
+      color: #4a4a4a;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .hero-heading .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateX(-8px);
+      animation: wordFadeIn 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes wordFadeIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      will-change: transform;
+    }
+
+    .blob-purple {
+      width: 70%;
+      height: 75%;
+      background: rgba(200, 175, 230, 0.75);
+      top: -20%;
+      left: 15%;
+      animation: purpleFlow 3.5s ease-in-out infinite;
+    }
+
+    .blob-green {
+      width: 60%;
+      height: 65%;
+      background: rgba(190, 210, 135, 0.65);
+      bottom: -20%;
+      right: -10%;
+      animation: greenFlow 4s ease-in-out infinite;
+      animation-delay: -6s;
+    }
+
+    .blob-blue {
+      width: 65%;
+      height: 70%;
+      background: rgba(170, 205, 225, 0.6);
+      top: 20%;
+      left: -15%;
+      animation: blueFlow 3s ease-in-out infinite;
+      animation-delay: -9s;
+    }
+
+    @keyframes purpleFlow {
+      0%   { transform: translate(0%,   0%); }
+      20%  { transform: translate(-30%, 25%); }
+      45%  { transform: translate(20%,  35%); }
+      70%  { transform: translate(30%, -20%); }
+      100% { transform: translate(0%,   0%); }
+    }
+
+    @keyframes greenFlow {
+      0%   { transform: translate(0%,   0%); }
+      25%  { transform: translate(-35%, -25%); }
+      55%  { transform: translate(-10%, -40%); }
+      80%  { transform: translate(15%, -10%); }
+      100% { transform: translate(0%,   0%); }
+    }
+
+    @keyframes blueFlow {
+      0%   { transform: translate(0%,  0%); }
+      30%  { transform: translate(35%, -20%); }
+      55%  { transform: translate(40%,  20%); }
+      80%  { transform: translate(10%,  35%); }
+      100% { transform: translate(0%,  0%); }
+    }
+
+    @keyframes objFadeInTL {
+      from { opacity: 0; transform: translate(-9px, -9px) scale(0.95); }
+      to   { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes objFadeInL {
+      from { opacity: 0; transform: translateX(-9px) scale(0.95); }
+      to   { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes objFadeInBL {
+      from { opacity: 0; transform: translate(-9px, 9px) scale(0.95); }
+      to   { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes objFadeInTR {
+      from { opacity: 0; transform: translate(9px, -9px) scale(0.95); }
+      to   { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes objFadeInBR {
+      from { opacity: 0; transform: translate(9px, 9px) scale(0.95); }
+      to   { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+
+    @keyframes objFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-4px); }
+    }
+    @keyframes objFloatDown {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(4px); }
+    }
+    @keyframes objFloatDiag {
+      0%, 100% { transform: translate(0, 0); }
+      50%       { transform: translate(4px, -4px); }
+    }
+    @keyframes objFloatDiagBR {
+      0%, 100% { transform: translate(0, 0); }
+      50%       { transform: translate(4px, 4px); }
+    }
+
+    .hero-obj {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+    }
+
+    .hero-laptop {
+      width: 30%;
+      top: 0;
+      left: 0;
+      animation: objFadeInTL 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+                 objFloat 3.8s ease-in-out 0.42s infinite;
+    }
+
+    .hero-lightbulb {
+      width: 20%;
+      top: 30%;
+      left: -8%;
+      animation: objFadeInL 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.05s forwards,
+                 objFloatDiag 4.5s ease-in-out -1.03s infinite;
+    }
+
+    .hero-robot {
+      width: 25%;
+      bottom: 0;
+      left: 0;
+      animation: objFadeInBL 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s forwards,
+                 objFloatDown 3.4s ease-in-out -1.68s infinite;
+    }
+
+    .hero-mug {
+      width: 32%;
+      top: 0;
+      right: 0;
+      animation: objFadeInTR 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+                 objFloatDiag 4.1s ease-in-out -0.38s infinite;
+    }
+
+    .hero-notes {
+      width: 31%;
+      bottom: 0;
+      right: 0;
+      animation: objFadeInBR 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s forwards,
+                 objFloatDiagBR 4.9s ease-in-out -2.58s infinite;
+    }
+
+    .hero {
+      width: 70%;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      background: #cfd0cb;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06), 0 16px 28px -6px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      position: relative;
+      z-index: 1000;
+      overflow: hidden;
+      opacity: 0;
+      animation: cardFadeIn 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* Grain overlay via SVG feTurbulence */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      opacity: 0.2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.27' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    .hero-subheading {
+      margin-top: 0.4rem;
+      font-family: 'Untitled Sans Regular', sans-serif;
+      font-size: clamp(0.70rem, 1.15vw, 0.92rem);
+      font-weight: 400;
+      color: #555555;
+      line-height: 1.65;
+    }
+
+    .hero-subheading .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateX(-6px);
+      animation: wordFadeIn 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      margin-top: 3rem;
+      letter-spacing: 0.02em;
+      transform: rotate(-0.8deg);
+      display: block;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.45'/%3E%3C/svg%3E");
+      background-color: rgba(45, 45, 53, 0.87);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-heading {
+      opacity: 0;
+    }
+
+    .section-heading--visible {
+      animation: cardFadeIn 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .experience-wrap {
+      margin-top: 4.5rem;
+    }
+
+    .experience {
+      width: 70%;
+      min-height: 500px;
+      margin: 0 auto;
+      background: #e2ddf0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06), 0 16px 28px -6px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: scaleX(0.97);
+    }
+
+    .experience::before {
+      content: '';
+      position: absolute;
+      right: 4%;
+      top: 0;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(to right,
+        transparent 0%,
+        rgba(232, 226, 160, 0.15) 12%,
+        rgba(232, 226, 160, 0.45) 28%,
+        rgba(232, 226, 160, 0.68) 42%,
+        rgba(232, 226, 160, 0.72) 50%,
+        rgba(232, 226, 160, 0.68) 58%,
+        rgba(232, 226, 160, 0.45) 72%,
+        rgba(232, 226, 160, 0.15) 88%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .experience::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      opacity: 0.2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.27' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    .exp-layout {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 2.5rem 4rem 2.5rem 7rem;
+    }
+
+    .exp-timeline {
+      position: absolute;
+      left: -3.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 72%;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .exp-entries {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-left: 1.2rem;
+    }
+
+    .exp-entry {
+      position: relative;
+      padding: 1rem 1.5rem;
+    }
+
+    .exp-entry + .exp-entry {
+      margin-top: 1.2rem;
+    }
+
+    .exp-entry::after {
+      content: '';
+      position: absolute;
+      inset: -12px -20px;
+      background: url('assets/frame.png') no-repeat center / contain;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .exp-role,
+    .exp-company-row {
+      position: relative;
+      z-index: 1;
+    }
+
+    .exp-role,
+    .exp-company,
+    .exp-meta {
+      opacity: 0;
+      transform: translateX(-8px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .exp-entry--visible .exp-role {
+      animation: wordFadeIn 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s forwards;
+    }
+
+    .exp-entry--visible .exp-company {
+      animation: wordFadeIn 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.43s forwards;
+    }
+
+    .exp-entry--visible .exp-meta {
+      animation: wordFadeIn 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.51s forwards;
+    }
+
+    .exp-role {
+      font-family: 'Parafina', serif;
+      font-weight: 500;
+      font-size: clamp(1.6rem, 2.9vw, 2.4rem);
+      color: #4a4a4a;
+      letter-spacing: -0.01em;
+    }
+
+    .exp-company {
+      font-family: 'Untitled Sans Regular', sans-serif;
+      font-size: clamp(0.85rem, 1.3vw, 1rem);
+      color: #555;
+      margin-top: 0.3rem;
+    }
+
+    .exp-company-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.3rem;
+    }
+
+    .exp-meta {
+      display: flex;
+      gap: 1.2rem;
+      font-family: 'Untitled Sans Regular', sans-serif;
+      font-size: clamp(0.72rem, 1.1vw, 0.82rem);
+      color: #555555;
+    }
+
+    .exp-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .exp-timeline-dot {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .exp-deco-right {
+      position: absolute;
+      right: 21.5%;
+      top: 22%;
+      transform: translate(50%, -50%);
+      height: 35%;
+      width: auto;
+      z-index: 3;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.75;
+    }
+
+    .exp-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(45, 45, 53, 0.1);
+      margin-top: 2rem;
+    }
+
+    .exp-blob-center,
+    .exp-blob-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      height: 120%;
+    }
+
+    @keyframes card-expand {
+      from { transform: scaleX(0.97); }
+      to   { transform: scaleX(1.02); }
+    }
+
+    @keyframes ripple-center-fade {
+      from { opacity: 1;   transform: translate(-50%, -50%) scale(1.2); }
+      to   { opacity: 0;   transform: translate(-50%, -50%) scale(2); }
+    }
+
+    @keyframes ripple-ring-out {
+      from { opacity: 1; transform: translate(-50%, -50%) scale(0.9); }
+      to   { opacity: 1; transform: translate(-50%, -50%) scale(4); }
+    }
+
+    .exp-blob-center {
+      background: radial-gradient(circle, rgba(120, 185, 228, 0.38) 0%, rgba(120, 185, 228, 0) 70%);
+      filter: blur(40px);
+      will-change: transform, opacity;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    .exp-blob-ring {
+      background: radial-gradient(circle, transparent 20%, rgba(120, 185, 228, 0.28) 50%, transparent 78%);
+      filter: blur(45px);
+      will-change: transform;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    .experience--ripple {
+      animation: card-expand 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .experience--ripple .exp-blob-center {
+      animation: ripple-center-fade 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .experience--ripple .exp-blob-ring {
+      animation: ripple-ring-out 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s forwards;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 1.5rem 2rem 3rem;
+      }
+
+      .hero {
+        width: 90%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 1rem 1rem 2rem;
+      }
+
+      .hero {
+        width: 96%;
+      }
+
+      .blob {
+        filter: blur(45px);
+      }
+
+      .hero-heading {
+        white-space: normal;
+        font-size: clamp(1.6rem, 7vw, 2.4rem);
+      }
+
+      .hero-text {
+        width: 78%;
+      }
+
+      .hero-subheading {
+        font-size: clamp(0.68rem, 3vw, 0.85rem);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="hero-wrap">
+      <div class="hero card">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-green"></div>
+        <div class="blob blob-blue"></div>
+        <img class="hero-obj hero-laptop"    src="assets/laptop.png"    alt="" />
+        <img class="hero-obj hero-lightbulb" src="assets/lightbulb.png" alt="" />
+        <img class="hero-obj hero-robot"     src="assets/robot.png"     alt="" />
+        <img class="hero-obj hero-mug"       src="assets/mug.png"       alt="" />
+        <img class="hero-obj hero-notes"     src="assets/notes.png"     alt="" />
+      </div>
+      <div class="hero-text">
+        <h1 class="hero-heading">I'm Mir, a Software Engineer.</h1>
+        <p class="hero-subheading">I build AI-driven products, real-time systems, and modern web experiences, driven by a passion for tech and an obsession with turning ambitious ideas into fast, functional, beautifully built software.</p>
+      </div>
+    </section>
+
+    <h2 class="section-heading">experience</h2>
+
+    <section class="experience-wrap">
+      <div class="experience card">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-green"></div>
+        <div class="blob blob-blue"></div>
+        <div class="exp-blob-center"></div>
+        <div class="exp-blob-ring"></div>
+        <img class="exp-deco-right" src="assets/cogsLogo.png" alt="" />
+        <div class="exp-layout">
+          <div class="exp-entries">
+            <img class="exp-timeline" src="assets/timeline.png" alt="" />
+            <img class="exp-timeline-dot exp-timeline-dot--top"    src="assets/points.png" alt="" />
+            <img class="exp-timeline-dot exp-timeline-dot--mid"    src="assets/points.png" alt="" />
+            <img class="exp-timeline-dot exp-timeline-dot--bottom" src="assets/points.png" alt="" />
+            <div class="exp-entry">
+              <div class="exp-role">Software Engineer Intern</div>
+              <div class="exp-company-row">
+                <div class="exp-company">Community of Guardians</div>
+                <div class="exp-meta"><span>April 2026 – Present</span></div>
+              </div>
+            </div>
+            <div class="exp-entry">
+              <div class="exp-role">Software Engineer Intern</div>
+              <div class="exp-company-row">
+                <div class="exp-company">Souvenote</div>
+                <div class="exp-meta"><span>February 2026 – May 2026</span></div>
+              </div>
+            </div>
+            <div class="exp-entry">
+              <div class="exp-role">Research Analyst</div>
+              <div class="exp-company-row">
+                <div class="exp-company">EdVisingU</div>
+                <div class="exp-meta"><span>January 2026 – February 2026</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const experienceWrap = document.querySelector('.experience-wrap');
+    const sectionHeading = document.querySelector('.section-heading');
+    const scrollRange = 300;
+    let slideDistance = 0;
+
+    const scrollDelay = 80;
+
+    function measure() {
+      experienceWrap.style.transform = '';
+      const headingRect = sectionHeading.getBoundingClientRect();
+      const wrapRect = experienceWrap.getBoundingClientRect();
+      slideDistance = wrapRect.top - headingRect.top - 20;
+    }
+
+    measure();
+    window.addEventListener('resize', measure);
+
+    window.addEventListener('scroll', () => {
+      const raw = Math.max(window.scrollY - scrollDelay, 0);
+      const progress = Math.min(raw / scrollRange, 1);
+      const eased = progress < 0.5
+        ? 2 * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      experienceWrap.style.transform = `translateY(${-(eased * slideDistance)}px)`;
+    }, { passive: true });
+  </script>
+
+  <script>
+    const headingEl = document.querySelector('.section-heading');
+    const headingObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        headingEl.classList.add('section-heading--visible');
+        headingObserver.disconnect();
+      }
+    }, { threshold: 0.5 });
+    headingObserver.observe(headingEl);
+
+    const expCard = document.querySelector('.experience');
+    const expBlobCenter = document.querySelector('.exp-blob-center');
+    const expBlobRing = document.querySelector('.exp-blob-ring');
+    const rippleObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        expCard.classList.add('experience--ripple');
+        rippleObserver.disconnect();
+        expBlobRing.addEventListener('animationend', () => {
+          expBlobCenter.remove();
+          expBlobRing.remove();
+        }, { once: true });
+      }
+    }, { threshold: 0.3 });
+    rippleObserver.observe(expCard);
+
+    document.querySelectorAll('.exp-entry').forEach(entry => {
+      const obs = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+          entry.classList.add('exp-entry--visible');
+          obs.disconnect();
+        }
+      }, { threshold: 0.4 });
+      obs.observe(entry);
+    });
+  </script>
+
+  <script>
+    function positionTimelineDots() {
+      const timeline = document.querySelector('.exp-timeline');
+      const entries  = document.querySelector('.exp-entries');
+      const dots     = document.querySelectorAll('.exp-timeline-dot');
+      const tRect    = timeline.getBoundingClientRect();
+      const eRect    = entries.getBoundingClientRect();
+      const cx = tRect.left + tRect.width  / 2 - eRect.left;
+      const ty = tRect.top                     - eRect.top;
+      const my = tRect.top + tRect.height  / 2 - eRect.top;
+      const by = tRect.bottom                  - eRect.top;
+      [ty + 10, my, by - 10].forEach((y, i) => {
+        dots[i].style.left = cx + 'px';
+        dots[i].style.top  = y  + 'px';
+      });
+    }
+    window.addEventListener('load',   positionTimelineDots);
+    window.addEventListener('resize', positionTimelineDots);
+  </script>
+
+  <script>
+    const heading = document.querySelector('.hero-heading');
+    const headingWords = heading.textContent.trim().split(' ');
+    const accentWords = ['Mir,'];
+    heading.innerHTML = headingWords
+      .map((word, i) => {
+        const color = accentWords.includes(word) ? 'color:#C97A55;' : '';
+        return `<span class="word" style="${color}animation-delay:${i * 0.085}s">${word}</span>`;
+      })
+      .join(' ');
+
+    const subheading = document.querySelector('.hero-subheading');
+    const subWords = subheading.textContent.trim().split(' ');
+    const headingEnd = (headingWords.length - 1) * 0.085 + 0.1;
+
+    subheading.innerHTML = subWords
+      .map(word => `<span class="word" style="opacity:0">${word}</span>`)
+      .join(' ');
+
+    document.fonts.ready.then(() => requestAnimationFrame(() => {
+      const spans = Array.from(subheading.querySelectorAll('.word'));
+      const lefts = spans.map(s => s.getBoundingClientRect().left);
+      const minLeft = Math.min(...lefts);
+      const maxLeft = Math.max(...lefts);
+      const sweepDuration = 0.45;
+
+      spans.forEach((span, i) => {
+        const progress = maxLeft === minLeft ? 0 : (lefts[i] - minLeft) / (maxLeft - minLeft);
+        const delay = (headingEnd + progress * sweepDuration).toFixed(3);
+        span.style.animation = `wordFadeIn 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}s forwards`;
+      });
+    }));
+  </script>
+</body>
+</html>
